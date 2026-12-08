@@ -1,43 +1,38 @@
 # Saar MCP server
 
-`@heossihq/saar-mcp` exposes Saar's lossless compression through MCP. The server
-is a thin driver: it does not contain the compressor, and it calls the installed
-`saar_native` executable.
+The Saar MCP server exposes lossless file compression and decompression through
+an installed Saar native CLI. It does not contain the compression implementation.
 
-```mermaid
-flowchart LR
-  C[MCP client] -->|stdio| S[saar-mcp]
-  S -->|exec| N[saar_native CLI]
-  S --> L[Licence verification<br/>SAAR_LICENSE_KEY or ~/.saar/license.json]
-  N --> F[Allowed roots only<br/>SAAR_ALLOWED_ROOTS]
+Requires Node.js 26.13.0 or later within 26.x (`engines.node: ^26.13.0`) and Saar 1.0.0 or later `saar_native`. Set `SAAR_NATIVE_BINARY` to
+the executable path. File access defaults to the current directory. Set
+`SAAR_ALLOWED_ROOTS` to an OS-path-delimited list of permitted roots.
+
+```bash
+npm install -g @heossihq/saar-mcp
 ```
 
-## Requirements
+| Variable               | Meaning                                                                                      |
+| ---------------------- | -------------------------------------------------------------------------------------------- |
+| `SAAR_NATIVE_BINARY`   | `saar_native` executable that compresses and decompresses (default: `saar_native` on `PATH`) |
+| `SAAR_CLI`             | `saar` CLI that reports the licence (default: `saar` on `PATH`)                              |
+| `SAAR_ALLOWED_ROOTS`   | Delimited list of permitted directories (default: current directory)                         |
+| `SAAR_REQUIRE_LICENSE` | `1` refuses the file tools without a valid licence                                           |
 
-- Node.js 20+
-- Saar `saar_native` 1.0.0 or later, path supplied via `SAAR_NATIVE_BINARY`
+Tools: `saar_compress_file`, `saar_decompress_file`, `saar_version`, and
+`saar_license_status`.
 
-## Tools
+## Local licence
 
-| Tool | Purpose |
-| --- | --- |
-| `saar_compress_file` | Compress a file |
-| `saar_decompress_file` | Restore a compressed file |
-| `saar_version` | Report engine and CLI versions |
-| `saar_license_status` | Report licence state |
+The server does not verify licences itself. It asks the `saar` CLI
+(`saar license status`), which reads `SAAR_LICENSE_KEY` or `~/.saar/license.json`
+(created by `saar license activate`). Without a licence it runs in evaluation
+mode and reports that state.
 
-## Configuration
-
-| Variable | Meaning |
-| --- | --- |
-| `SAAR_NATIVE_BINARY` | Path to the native executable (required) |
-| `SAAR_ALLOWED_ROOTS` | Delimited list of permitted directories; defaults to the current directory |
-| `SAAR_LICENSE_KEY` | Signed licence token (or `~/.saar/license.json`) |
-| `SAAR_REQUIRE_LICENSE` | `1` requires a valid licence with the `mcp` feature |
-
-Evaluation mode is reported honestly by `saar_license_status`; it is never
-presented as a licensed state.
+Set `SAAR_REQUIRE_LICENSE=1` to require a valid licence with the `mcp` feature
+before the file tools run.
 
 ## Client configuration
 
-Templates for Claude Desktop, Cursor, VS Code and OpenCode are in [`configs`](./configs).
+Templates for Claude Desktop, Cursor, VS Code and OpenCode are in
+[`configs`](./configs). Each runs `saar-mcp` from `npm install -g`; set
+`SAAR_NATIVE_BINARY` and `SAAR_ALLOWED_ROOTS` to your own paths.

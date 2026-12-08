@@ -3,8 +3,7 @@
     "saar": {
       "type": "local",
       "command": [
-        "node",
-        "/opt/saar/mcp/dist/index.js"
+        "saar-mcp"
       ],
       "environment": {
         "SAAR_NATIVE_BINARY": "/usr/local/bin/saar_native",
