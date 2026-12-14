@@ -3,6 +3,10 @@
 The Saar MCP server exposes lossless file compression and decompression through
 an installed Saar native CLI. It does not contain the compression implementation.
 
+Website and documentation: <https://saar.heossi.com> ·
+[Developers](https://saar.heossi.com/developers) ·
+[Pricing and free trial](https://saar.heossi.com/platform/pricing)
+
 Requires Node.js 26.13.0 or later within 26.x (`engines.node: ^26.13.0`) and Saar 1.0.0 or later `saar_native`. Set `SAAR_NATIVE_BINARY` to
 the executable path. File access defaults to the current directory. Set
 `SAAR_ALLOWED_ROOTS` to an OS-path-delimited list of permitted roots.
@@ -20,6 +24,16 @@ npm install -g @heossihq/saar-mcp
 
 Tools: `saar_compress_file`, `saar_decompress_file`, `saar_version`, and
 `saar_license_status`.
+
+## Supported versions
+
+Only the latest release of `@heossihq/saar-mcp` is supported. Every fix, including every
+security fix, ships in a new release and is not backported. Earlier releases
+stay published but are unsupported: upgrade to receive fixes. Past releases
+are never unpublished, deleted or hidden because a newer one exists. A release
+is deprecated only for a known vulnerability or a defect that makes it
+unusable, with a pointer to the fixing release, through npm's own
+deprecation mechanism, and a deprecated release stays installable.
 
 ## Local licence
 

@@ -26,6 +26,7 @@ propagates that refusal.
 ## Conformance
 
 Each SDK ships a test suite that runs the real CLI and asserts:
+
 1. version is reported,
 2. a round trip is byte-exact,
 3. `verify` reports success,
@@ -60,6 +61,18 @@ All six suites were run against the same CLI build and pass.
 These follow the same vendor scopes used by the QNSI SDKs (`com.heossi`,
 `@heossihq`, `heossihq/*-public`), so the HEOSSI family stays consistent across
 registries.
+
+## Supported versions
+
+Only the latest release of each SDK package is supported. Every fix, including every
+security fix, ships in a new release and is not backported. Earlier releases
+stay published but are unsupported: upgrade to receive fixes. Past releases
+are never unpublished, deleted or hidden because a newer one exists. A release
+is deprecated only for a known vulnerability or a defect that makes it
+unusable, with a pointer to the fixing release, through the registry's own
+deprecation mechanism, and a deprecated release stays installable.
+The Go and SwiftPM version tags in heossihq/saar-public (for example
+`sdks/go/v1.3.0` and `1.3.0`) are never deleted or moved.
 
 ## What these SDKs do not do
 

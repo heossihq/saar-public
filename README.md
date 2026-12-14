@@ -23,7 +23,11 @@ The public workload-class matrix and dated measurements live with the product do
 
 `@heossihq/saar-mcp` exposes Saar through the Model Context Protocol. It is a thin server: it does **not** contain the compressor, it drives an installed Saar native CLI.
 
-The server ships with the licensed Saar distribution. It is **not yet on the public npm registry**, so client configuration points at the installed package rather than at `npx`.
+It is published on npm as [`@heossihq/saar-mcp`](https://www.npmjs.com/package/@heossihq/saar-mcp) and listed in the Official MCP Registry as `io.github.heossihq/saar`:
+
+```bash
+npm install -g @heossihq/saar-mcp
+```
 
 | Tool | Purpose |
 | --- | --- |
@@ -32,18 +36,18 @@ The server ships with the licensed Saar distribution. It is **not yet on the pub
 | `saar_version` | Report the engine and CLI versions in use |
 | `saar_license_status` | Report the current licence state |
 
-Requirements: **Node.js 20+** and Saar `saar_native` **1.0.0 or later**.
+Requirements: **Node.js 26.13.0 or later within 26.x** (`engines.node: ^26.13.0`) and Saar `saar_native` **1.0.0 or later**.
 
 Configuration:
 
 | Variable | Meaning |
 | --- | --- |
-| `SAAR_NATIVE_BINARY` | Path to the `saar_native` executable (required) |
+| `SAAR_NATIVE_BINARY` | `saar_native` executable that compresses and decompresses (default: `saar_native` on `PATH`) |
+| `SAAR_CLI` | `saar` CLI that reports the licence (default: `saar` on `PATH`) |
 | `SAAR_ALLOWED_ROOTS` | OS-path-delimited list of directories the file tools may touch; defaults to the current directory |
-| `SAAR_LICENSE_KEY` | Signed licence token, or use `~/.saar/license.json` created by `saar license activate` |
 | `SAAR_REQUIRE_LICENSE` | Set to `1` to refuse file operations without a valid licence bearing the `mcp` feature |
 
-Without a licence the server runs in evaluation mode and reports that state through `saar_license_status` rather than pretending to be licensed.
+The server does not verify licences itself: it asks the `saar` CLI, which reads `SAAR_LICENSE_KEY` or `~/.saar/license.json` (created by `saar license activate`). Without a licence the server runs in evaluation mode and reports that state through `saar_license_status` rather than pretending to be licensed.
 
 Client configuration templates are in [`mcp/configs`](./mcp/configs).
 
@@ -91,6 +95,12 @@ and [`assets/saar-icon.png`](./assets/saar-icon.png).
 Five NIST-tiered local licences — Personal, Developer, Business, Enterprise and Government — are issued through the [portal](https://portal.saar.heossi.com) as QNSI-signed tokens. SDK and OEM licensing is arranged separately.
 
 The engine is proprietary. Nothing in this repository grants a licence to the codec, and the absence of source here is intentional rather than incomplete.
+
+## Supported versions
+
+Only the latest release of each published Saar package (the SDKs, `@heossihq/saar-mcp` and the VS Code extension) is supported. Every fix, including every security fix, ships in a new release and is not backported. Earlier releases stay published but unsupported: upgrade to receive fixes.
+
+Past releases are never unpublished, deleted or hidden because a newer one exists. A release is deprecated only for a known vulnerability or an unusable defect, with a pointer to the fix, using the registry's own mechanism; deprecated releases stay installable. Go module tags (for example `sdks/go/v1.3.0`) and SwiftPM tags (for example `1.3.0`) in this repository are never deleted or moved.
 
 ## Security
 
