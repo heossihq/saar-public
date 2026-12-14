@@ -1,6 +1,6 @@
-<p align="center"><img src="./assets/saar-banner.png" alt="Saar: lossless compression engine" width="680"></p>
+<p align="center"><img src="./assets/saar-banner.png" alt="Saar: Lossless Compression Engine" width="680"></p>
 
-# Saar
+# Saar: Lossless Compression Engine
 
 **Content-aware lossless compression, delivered as an embeddable engine.**
 

@@ -1,4 +1,6 @@
-# Saar SDKs
+# Saar: Lossless Compression Engine - SDKs
+
+<p align="center"><img src="https://saar.heossi.com/brand/saar-banner.png" alt="Saar: Lossless Compression Engine" width="680"></p>
 
 Thin, tested clients over the Saar command-line interface, one per language.
 

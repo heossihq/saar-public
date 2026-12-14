@@ -1,6 +1,8 @@
-# Saar MCP server
+# Saar: Lossless Compression Engine - MCP server
 
-The Saar MCP server exposes lossless file compression and decompression through
+<p align="center"><img src="https://saar.heossi.com/brand/saar-banner.png" alt="Saar: Lossless Compression Engine" width="680"></p>
+
+The MCP server for Saar: Lossless Compression Engine exposes lossless file compression and decompression through
 an installed Saar native CLI. It does not contain the compression implementation.
 
 Website and documentation: <https://saar.heossi.com> ·

@@ -1,4 +1,4 @@
-# Saar for Visual Studio Code
+# Saar: Lossless Compression Engine for Visual Studio Code
 
 The editor surface for Saar. This page documents the extension; the extension
 itself is distributed through the Visual Studio Marketplace, and its source is

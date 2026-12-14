@@ -42,7 +42,18 @@ function cliLicenseStatus(): LicenseState {
 			encoding: "utf8",
 			timeout: 15000,
 		});
-		const parsed = JSON.parse(result.stdout ?? "{}");
+		// spawnSync reports a CLI that could not be started (ENOENT, EACCES,
+		// timeout) in result.error and does not throw, so check it here or the
+		// state would be parsed from empty output as reason "unknown".
+		if (result.error) {
+			return {
+				valid: false,
+				reason: "unavailable",
+				message: `Could not run ${licenseCli}: ${result.error.message}`,
+				detail: {},
+			};
+		}
+		const parsed = JSON.parse(result.stdout);
 		return {
 			valid: parsed.valid === true,
 			reason: String(parsed.reason ?? "unknown"),
@@ -161,7 +172,19 @@ async function runFile(
 	}
 }
 
-const server = new McpServer({ name: "saar", version });
+const server = new McpServer({
+	name: "saar",
+	title: "Saar: Lossless Compression Engine",
+	version,
+	websiteUrl: "https://saar.heossi.com/developers",
+	icons: [
+		{
+			src: "https://saar.heossi.com/brand/saar-mark.png",
+			mimeType: "image/png",
+			sizes: ["1024x1024"],
+		},
+	],
+});
 server.tool(
 	"saar_compress_file",
 	"Compress one file losslessly to a checked Saar stream. Writes a new output file and never overwrites an existing one. Returns JSON with the input, output and byte counts.",

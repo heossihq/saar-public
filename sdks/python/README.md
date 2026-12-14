@@ -1,6 +1,8 @@
 # saar-sdk
 
-Python client for Saar, a byte-exact lossless compressor.
+<p align="center"><img src="https://saar.heossi.com/brand/saar-banner.png" alt="Saar: Lossless Compression Engine" width="680"></p>
+
+Python client for Saar: Lossless Compression Engine, a byte-exact lossless compressor.
 
 Website and documentation: <https://saar.heossi.com> ·
 [Developers](https://saar.heossi.com/developers) ·

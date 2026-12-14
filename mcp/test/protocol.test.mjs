@@ -100,7 +100,19 @@ test("initialize, tools/list and saar_version work without Saar installed", asyn
 	const s = start(() => ({}));
 	try {
 		const init = await s.open();
-		assert.deepEqual(init.serverInfo, { name: "saar", version });
+		assert.deepEqual(init.serverInfo, {
+			name: "saar",
+			title: "Saar: Lossless Compression Engine",
+			version,
+			websiteUrl: "https://saar.heossi.com/developers",
+			icons: [
+				{
+					src: "https://saar.heossi.com/brand/saar-mark.png",
+					mimeType: "image/png",
+					sizes: ["1024x1024"],
+				},
+			],
+		});
 		const tools = (await s.request("tools/list", {})).result.tools
 			.map((tool) => tool.name)
 			.sort();
@@ -126,6 +138,27 @@ test("saar_license_status reports no valid licence when the saar CLI is missing"
 		await s.open();
 		const status = JSON.parse(text(await s.call("saar_license_status")));
 		assert.equal(status.valid, false);
+		// A CLI that cannot be started is "unavailable", never "unknown": the
+		// caller must be told to install or point SAAR_CLI at the CLI.
+		assert.equal(status.reason, "unavailable");
+		assert.match(status.message, /missing-saar/);
+		assert.match(status.message, /ENOENT/);
+	} finally {
+		s.close();
+	}
+});
+
+test("saar_license_status reports unavailable when the saar CLI prints nothing", async () => {
+	const s = start((dir) => {
+		const path = join(dir, "silent-saar");
+		writeFileSync(path, "#!/bin/sh\nexit 3\n", { mode: 0o755 });
+		return { SAAR_CLI: path };
+	});
+	try {
+		await s.open();
+		const status = JSON.parse(text(await s.call("saar_license_status")));
+		assert.equal(status.valid, false);
+		assert.equal(status.reason, "unavailable");
 	} finally {
 		s.close();
 	}

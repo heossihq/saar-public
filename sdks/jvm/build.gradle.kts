@@ -40,8 +40,8 @@ publishing {
         create<MavenPublication>("maven") {
             from(components["java"])
             pom {
-                name.set("Saar SDK")
-                description.set("Thin JVM client over the Saar command-line interface")
+                name.set("Saar: Lossless Compression Engine SDK")
+                description.set("Saar: Lossless Compression Engine - thin JVM client over the Saar command-line interface")
                 url.set("https://saar.heossi.com")
                 licenses {
                     license {
