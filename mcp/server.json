@@ -1,0 +1,45 @@
+{
+	"$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+	"name": "io.github.heossihq/saar",
+	"title": "Saar MCP server",
+	"description": "Byte-exact lossless file compression and restore through an installed, licensed Saar CLI.",
+	"version": "1.1.2",
+	"websiteUrl": "https://saar.heossi.com/developers",
+	"repository": {
+		"url": "https://github.com/heossihq/saar-public",
+		"source": "github",
+		"subfolder": "mcp"
+	},
+	"packages": [
+		{
+			"registryType": "npm",
+			"registryBaseUrl": "https://registry.npmjs.org",
+			"identifier": "@heossihq/saar-mcp",
+			"version": "1.1.2",
+			"transport": {
+				"type": "stdio"
+			},
+			"environmentVariables": [
+				{
+					"name": "SAAR_NATIVE_BINARY",
+					"description": "Path to the saar_native executable that compresses and decompresses. Default: saar_native on PATH.",
+					"format": "filepath"
+				},
+				{
+					"name": "SAAR_CLI",
+					"description": "Path to the saar CLI that reports the licence state. Default: saar on PATH.",
+					"format": "filepath"
+				},
+				{
+					"name": "SAAR_ALLOWED_ROOTS",
+					"description": "OS-path-delimited list of directories the file tools may read and write. Default: the current directory."
+				},
+				{
+					"name": "SAAR_REQUIRE_LICENSE",
+					"description": "Set to 1 to refuse the file tools without a valid licence carrying the mcp feature.",
+					"choices": ["1"]
+				}
+			]
+		}
+	]
+}
