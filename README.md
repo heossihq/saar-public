@@ -41,23 +41,23 @@ It is published on npm as [`@heossihq/saar-mcp`](https://www.npmjs.com/package/@
 npm install -g @heossihq/saar-mcp
 ```
 
-| Tool | Purpose |
-| --- | --- |
-| `saar_compress_file` | Compress a file through the installed native CLI |
-| `saar_decompress_file` | Restore a compressed file |
-| `saar_version` | Report the engine and CLI versions in use |
-| `saar_license_status` | Report the current licence state |
+| Tool                   | Purpose                                          |
+| ---------------------- | ------------------------------------------------ |
+| `saar_compress_file`   | Compress a file through the installed native CLI |
+| `saar_decompress_file` | Restore a compressed file                        |
+| `saar_version`         | Report the engine and CLI versions in use        |
+| `saar_license_status`  | Report the current licence state                 |
 
 Requirements: **Node.js 26.13.0 or later within 26.x** (`engines.node: ^26.13.0`) and Saar `saar_native` **1.0.0 or later**.
 
 Configuration:
 
-| Variable | Meaning |
-| --- | --- |
-| `SAAR_NATIVE_BINARY` | `saar_native` executable that compresses and decompresses (default: `saar_native` on `PATH`) |
-| `SAAR_CLI` | `saar` CLI that reports the licence (default: `saar` on `PATH`) |
-| `SAAR_ALLOWED_ROOTS` | OS-path-delimited list of directories the file tools may touch; defaults to the current directory |
-| `SAAR_REQUIRE_LICENSE` | Set to `1` to refuse file operations without a valid licence bearing the `mcp` feature |
+| Variable               | Meaning                                                                                           |
+| ---------------------- | ------------------------------------------------------------------------------------------------- |
+| `SAAR_NATIVE_BINARY`   | `saar_native` executable that compresses and decompresses (default: `saar_native` on `PATH`)      |
+| `SAAR_CLI`             | `saar` CLI that reports the licence (default: `saar` on `PATH`)                                   |
+| `SAAR_ALLOWED_ROOTS`   | OS-path-delimited list of directories the file tools may touch; defaults to the current directory |
+| `SAAR_REQUIRE_LICENSE` | Set to `1` to refuse file operations without a valid licence bearing the `mcp` feature            |
 
 The server does not verify licences itself: it asks the `saar` CLI, which reads `SAAR_LICENSE_KEY` or `~/.saar/license.json` (created by `saar license activate`). Without a licence the server runs in evaluation mode and reports that state through `saar_license_status` rather than pretending to be licensed.
 
@@ -70,14 +70,14 @@ installed `saar_native` executable and reads the JSON it prints; none of them
 contains, links or reproduces the codec. They are integration layers, and they are
 licensed separately from the engine.
 
-| Language | Install | Directory |
-| --- | --- | --- |
-| Python | `pip install saar-sdk` | [`sdks/python`](./sdks/python) |
-| Rust | `cargo add saar-sdk` | [`sdks/rust`](./sdks/rust) |
-| .NET | `dotnet add package Heossi.Saar` | [`sdks/dotnet`](./sdks/dotnet) |
-| JVM | `com.heossi:saar-sdk` (Maven Central, pending namespace verification) | [`sdks/jvm`](./sdks/jvm) |
-| Go | `go get github.com/heossihq/saar-public/sdks/go` | [`sdks/go`](./sdks/go) |
-| Swift | `.package(url: "https://github.com/heossihq/saar-public.git", from: "1.3.0")` | [`sdks/swift`](./sdks/swift) |
+| Language | Install                                                                       | Directory                      |
+| -------- | ----------------------------------------------------------------------------- | ------------------------------ |
+| Python   | `pip install saar-sdk`                                                        | [`sdks/python`](./sdks/python) |
+| Rust     | `cargo add saar-sdk`                                                          | [`sdks/rust`](./sdks/rust)     |
+| .NET     | `dotnet add package Heossi.Saar`                                              | [`sdks/dotnet`](./sdks/dotnet) |
+| JVM      | `com.heossi:saar-sdk` (Maven Central, pending namespace verification)         | [`sdks/jvm`](./sdks/jvm)       |
+| Go       | `go get github.com/heossihq/saar-public/sdks/go`                              | [`sdks/go`](./sdks/go)         |
+| Swift    | `.package(url: "https://github.com/heossihq/saar-public.git", from: "1.3.0")` | [`sdks/swift`](./sdks/swift)   |
 
 Go and Swift resolve from this repository directly, which is why the sources are
 here. Swift Package Manager needs the manifest at the repository root, so
@@ -92,11 +92,11 @@ grants rights to them.
 
 ## Editor and agent surfaces
 
-| Surface | Where |
-| --- | --- |
+| Surface           | Where                                                                                                                                                                   |
+| ----------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | VS Code extension | [`extensions/vscode`](./extensions/vscode), installed from the [Marketplace](https://marketplace.visualstudio.com/items?itemName=heossi.saar). Source is not published. |
-| MCP server | [`mcp`](./mcp), configuration for Claude Desktop, Cursor, OpenCode and VS Code. |
-| Brand assets | [`assets`](./assets). |
+| MCP server        | [`mcp`](./mcp), configuration for Claude Desktop, Cursor, OpenCode and VS Code.                                                                                         |
+| Brand assets      | [`assets`](./assets).                                                                                                                                                   |
 
 ## Assets
 
