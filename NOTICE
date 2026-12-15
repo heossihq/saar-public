@@ -1,0 +1,14 @@
+Saar public integration repository
+Copyright 2026 HEOSSI (PTE.) LTD, Singapore
+
+This repository is licensed under the Apache License, Version 2.0. It holds
+integration layers only: the client libraries under sdks/ invoke the installed
+Saar command-line interface as a subprocess and decode the JSON it prints, and
+the MCP server under mcp/ spawns that same CLI. None of them contains, links or
+reproduces the Saar codec.
+
+The Saar engine, command-line interface, container and stream formats, and the
+methods described in Saar research publications remain proprietary software of
+HEOSSI (PTE.) LTD and are licensed separately (see ENGINE-LICENSE.md). Nothing in
+the Apache License grants any right to the engine, to its file formats, or to
+any patent or trade secret of HEOSSI.

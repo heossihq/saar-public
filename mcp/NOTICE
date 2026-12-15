@@ -2,7 +2,7 @@ Saar SDKs
 Copyright 2026 HEOSSI (PTE.) LTD, Singapore
 
 This NOTICE applies to the client libraries under sdks/ and to the MCP server
-in packages/mcp-server.
+under mcp/ in the saar-public repository.
 
 Those components are licensed under the Apache License, Version 2.0. They are
 integration layers only: each SDK invokes the installed Saar command-line

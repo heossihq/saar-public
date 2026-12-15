@@ -83,8 +83,9 @@ Go and Swift resolve from this repository directly, which is why the sources are
 here. Swift Package Manager needs the manifest at the repository root, so
 [`Package.swift`](./Package.swift) points into `sdks/swift`.
 
-**Licence boundary.** The client libraries in `sdks/` are Apache-2.0: see
-[`sdks/LICENSE`](./sdks/LICENSE) and [`sdks/NOTICE`](./sdks/NOTICE). The Saar
+**Licence boundary.** This repository, including the client libraries in `sdks/`
+and the MCP server in `mcp/`, is Apache-2.0: see [`LICENSE`](./LICENSE) and
+[`NOTICE`](./NOTICE). The Saar
 engine, the CLI, the container and stream formats, and the methods described in
 Saar research publications remain proprietary, and nothing in the Apache licence
 grants rights to them.
@@ -106,7 +107,7 @@ and [`assets/saar-icon.png`](./assets/saar-icon.png).
 
 Five NIST-tiered local licences (Personal, Developer, Business, Enterprise and Government) are issued through the [portal](https://portal.saar.heossi.com) as QNSI-signed tokens. SDK and OEM licensing is arranged separately.
 
-The engine is proprietary. Nothing in this repository grants a licence to the codec, and the absence of source here is intentional rather than incomplete.
+The engine is proprietary. This repository is Apache-2.0 ([`LICENSE`](./LICENSE)), but that licence covers only what is here: the engine is not in this repository, nothing here grants a licence to the codec, and its absence is intentional rather than incomplete. See [`ENGINE-LICENSE.md`](./ENGINE-LICENSE.md). The Saar and HEOSSI names and the brand assets are trademarks and are not licensed under Apache-2.0.
 
 ## Supported versions
 
