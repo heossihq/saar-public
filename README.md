@@ -6,22 +6,34 @@
 
 Saar is a proprietary lossless compression engine from [HEOSSI](https://heossi.com). It is not a general-purpose archive format and it is not open source: the codec is licensed, the integration surfaces are documented here.
 
-This repository is the public integration and documentation surface — the MCP server contract, client configuration, and usage guidance. It does **not** contain the compression implementation.
+This repository holds Saar's open integration code: the full source of the Saar MCP server (Apache-2.0, in [`mcp/`](./mcp)), the client SDKs in [`sdks/`](./sdks), client configuration and usage guidance. It does **not** contain the compression engine, which is proprietary and licensed separately.
 
 [Website](https://saar.heossi.com) | [Customer portal](https://portal.saar.heossi.com) | [Licensing](#licensing) | [MCP server](#mcp-server)
 
 ## What Saar is
 
-- **Content-aware lossless compression** — the encoder selects a mode per input rather than applying one fixed algorithm.
-- **Embeddable** — a TypeScript library and file CLI, plus an independently implemented C11 SDK and stdin/stdout CLI, with interoperability tests between them.
-- **Licensed, not open source** — commercial use runs on signed licence tokens issued through the portal, verified by the TypeScript and native verifiers. A signed revocation list is enforced locally.
-- **Byte-exact round trips** — every encoder mode decodes to the original bytes; interoperability is exercised in both directions between the TypeScript and native implementations.
+- **Content-aware lossless compression**: the encoder selects a mode per input rather than applying one fixed algorithm.
+- **Embeddable**: a TypeScript library and file CLI, plus an independently implemented C11 SDK and stdin/stdout CLI, with interoperability tests between them.
+- **Licensed, not open source**: commercial use runs on signed licence tokens issued through the portal, verified by the TypeScript and native verifiers. A signed revocation list is enforced locally.
+- **Byte-exact round trips**: every encoder mode decodes to the original bytes; interoperability is exercised in both directions between the TypeScript and native implementations.
 
 The public workload-class matrix and dated measurements live with the product documentation, not in this repository. Where performance is quoted, it is quoted with its measurement date and workload.
 
 ## MCP server
 
-`@heossihq/saar-mcp` exposes Saar through the Model Context Protocol. It is a thin server: it does **not** contain the compressor, it drives an installed Saar native CLI.
+`@heossihq/saar-mcp` exposes Saar through the Model Context Protocol. Its complete source is in this repository, in [`mcp/src/index.ts`](./mcp/src/index.ts), under Apache-2.0. It is a thin server: it does **not** contain the compressor, it drives an installed Saar native CLI.
+
+Build and run it from this repository:
+
+```bash
+cd mcp
+npm install && npm run build
+node --test test/          # protocol tests; no Saar installation needed
+docker build -t saar-mcp . # or run it in a container
+docker run -i --rm saar-mcp
+```
+
+The `dist/` built from this source is the code published on npm. Without `saar_native` installed, the server still starts and answers `initialize` and `tools/list`; `saar_version` and `saar_license_status` report that no engine or licence is present, and the two file tools return an error naming the missing `saar_native`.
 
 It is published on npm as [`@heossihq/saar-mcp`](https://www.npmjs.com/package/@heossihq/saar-mcp) and listed in the Official MCP Registry as `io.github.heossihq/saar`:
 
@@ -92,7 +104,7 @@ and [`assets/saar-icon.png`](./assets/saar-icon.png).
 
 ## Licensing
 
-Five NIST-tiered local licences — Personal, Developer, Business, Enterprise and Government — are issued through the [portal](https://portal.saar.heossi.com) as QNSI-signed tokens. SDK and OEM licensing is arranged separately.
+Five NIST-tiered local licences (Personal, Developer, Business, Enterprise and Government) are issued through the [portal](https://portal.saar.heossi.com) as QNSI-signed tokens. SDK and OEM licensing is arranged separately.
 
 The engine is proprietary. Nothing in this repository grants a licence to the codec, and the absence of source here is intentional rather than incomplete.
 
